@@ -26,6 +26,10 @@
     return TITLE_FILTERS.some((filter) => hiddenTitleFilters.has(filter.id) && filter.pattern.test(title));
   }
 
+  function isHeisePlusExclusive(article) {
+    return Boolean(article.querySelector('img[src*="heise_plus_blue"]'));
+  }
+
   function getArticles() {
     return [...document.querySelectorAll([
       'article[data-component="ArchiveTeaser"]',
@@ -51,7 +55,10 @@
     for (const article of getArticles()) {
       const categories = findCategories(article);
       const title = findTitle(article);
-      const shouldHide = categories.some((category) => hiddenCategories.has(category)) || isTitleHidden(title);
+      const shouldHide =
+        categories.some((category) => hiddenCategories.has(category)) ||
+        (hiddenCategories.has("heise+ exklusiv") && isHeisePlusExclusive(article)) ||
+        isTitleHidden(title);
 
       foundCategories.push(...categories);
 

@@ -5,6 +5,7 @@ Chrome-Extension zum Ausblenden unerwünschter Einträge im heise-Newsticker.
 ## Funktionen
 
 - filtert Newsticker-Einträge auf `heise.de` anhand der Kategorien im Meta-Bereich aktueller Newsticker- und Archiv-Teaser
+- erkennt `heise+ exklusiv` zusätzlich am heise+-Icon im Teaser, auch wenn keine Kategorie im Meta-Bereich angezeigt wird
 - blendet standardmäßig alle bekannten Kategorien außer `heise online` aus
 - unterstützt zusätzliche Kategorien wie `Alert`, `Angebot`, `Update` und `WTF`
 - erkennt weitere Kategorien beim Besuch der Seite automatisch und zeigt sie später im Popup an
